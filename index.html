@@ -1,75 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>App Support &amp; Privacy Hub — Robert George Hamilton</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Robert George Hamilton</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 720px;
+      max-width: 820px;
       margin: 40px auto;
       padding: 0 20px;
       line-height: 1.6;
       background-color: #080a14;
       color: #e6f7ff;
     }
+    .top-nav { margin-bottom: 24px; }
+    .top-nav a { color: #5ef2c0; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .top-nav a:hover { text-decoration: underline; }
     h1 { color: #5ef2c0; margin-bottom: 4px; }
-    .subtitle { color: #9ab3c7; margin-top: 0; margin-bottom: 32px; }
+    .subtitle { color: #9ab3c7; margin-top: 0; margin-bottom: 28px; }
+    .section-title {
+      color: #9ab3c7;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin: 36px 0 14px;
+      border-bottom: 1px solid rgba(94, 242, 192, 0.2);
+      padding-bottom: 6px;
+    }
     .app-card {
       background-color: rgba(94, 242, 192, 0.06);
       border: 1px solid rgba(94, 242, 192, 0.35);
       border-radius: 12px;
       padding: 20px 24px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
     }
     .app-card h2 {
       color: #5ef2c0;
-      margin-top: 0;
-      margin-bottom: 8px;
+      margin: 0;
+      font-size: 19px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .links {
-      margin-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+    .badge {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: rgba(94, 242, 192, 0.14);
+      color: #5ef2c0;
+      border: 1px solid rgba(94, 242, 192, 0.35);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+    .app-card p { margin: 8px 0 0; color: #d0e8f5; font-size: 15px; }
+    .links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-block;
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13px;
       background-color: rgba(94, 242, 192, 0.12);
       color: #5ef2c0;
       border: 1px solid rgba(94, 242, 192, 0.5);
     }
     .btn:hover { background-color: rgba(94, 242, 192, 0.22); }
-    footer {
-      margin-top: 48px;
+    .note {
       font-size: 13px;
-      color: #7c93a6;
-      text-align: center;
+      color: #9ab3c7;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid #5ef2c0;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-bottom: 20px;
     }
+    footer { margin-top: 48px; font-size: 13px; color: #7c93a6; text-align: center; }
   </style>
 </head>
 <body>
-  <h1>App Support &amp; Privacy Hub</h1>
-  <p class="subtitle">Official support contacts and privacy policies for iOS applications by Robert George Hamilton.</p>
+  <div class="top-nav">
+    <a href="../index.html">&larr; Back to App Support &amp; Hub</a>
+  </div>
+
+  <h1>Software &amp; Automation Portfolio</h1>
+  <p class="subtitle">Compiled desktop utilities, manufacturing calculators, prepress scripts, and web tools by Robert George Hamilton.</p>
+
+  <!-- SECTION 1: DOWNLOADABLE EXECUTABLES (HOSTED VIA GITHUB RELEASES) -->
+  <div class="section-title">Downloadable Desktop Utilities (Compiled Binaries)</div>
+  <div class="note">
+    All desktop tools are distributed as compiled, closed-source binaries. Because these are independent utilities without a paid EV code-signing certificate, Windows SmartScreen or macOS Gatekeeper may ask for confirmation on first launch.
+  </div>
 
   <div class="app-card">
-    <h2>RHETROCADE</h2>
-    <p>An original offline collection of procedural neon vector arcade games with zero advertisements and zero external tracking.</p>
-    <p><strong>Support Email:</strong> <a href="mailto:rhetrocade@manglemesh.com" style="color:#5ef2c0;">rhetrocade@manglemesh.com</a></p>
+    <div class="card-header">
+      <h2>BendAllowance.exe</h2>
+      <span class="badge">Windows &bull; 404 KB</span>
+    </div>
+    <p>Sheet-metal fabrication calculator that computes bend allowance, bend deduction, and flat-pattern layouts based on material thickness, inside radius, and K-factor.</p>
     <div class="links">
-      <a class="btn" href="mailto:rhetrocade@manglemesh.com">Contact Support</a>
-      <a class="btn" href="rhetrocade-privacy.html">Privacy Policy &amp; Terms</a>
+      <a class="btn" href="https://github.com/manglemesh/manglemesh.github.io/releases/download/v1.0/BendAllowance.zip">&#11015; Download BendAllowance.zip</a>
     </div>
   </div>
 
-  <!-- Copy and paste another <div class="app-card"> block below whenever you release a new app -->
+  <div class="app-card">
+    <div class="card-header">
+      <h2>ClipMonitor.exe &amp; TypeMonitor.exe</h2>
+      <span class="badge">Windows &bull; 412 KB each</span>
+    </div>
+    <p>Lightweight background workflow utilities for real-time clipboard history tracking and keystroke efficiency monitoring.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/manglemesh/manglemesh.github.io/releases/download/v1.0/ClipMonitor.zip">&#11015; Download ClipMonitor.zip</a>
+      <a class="btn" href="https://github.com/manglemesh/manglemesh.github.io/releases/download/v1.0/TypeMonitor.zip">&#11015; Download TypeMonitor.zip</a>
+    </div>
+  </div>
+
+  <div class="app-card">
+    <div class="card-header">
+      <h2>VariSpeedMouse.exe &amp; CircleClicks.exe</h2>
+      <span class="badge">Windows &bull; ~485 KB each</span>
+    </div>
+    <p>Custom pointer-acceleration controller and radial-click indicator utility designed for precision CAD and multi-monitor workflows.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/manglemesh/manglemesh.github.io/releases/download/v1.0/VariSpeedMouse.zip">&#11015; Download VariSpeedMouse.zip</a>
+      <a class="btn" href="https://github.com/manglemesh/manglemesh.github.io/releases/download/v1.0/CircleClicks.zip">&#11015; Download CircleClicks.zip</a>
+    </div>
+  </div>
+
+  <div class="app-card">
+    <div class="card-header">
+      <h2>MyMenu.exe &amp; ShuffleDesktop.app</h2>
+      <span class="badge">Windows &amp; macOS</span>
+    </div>
+    <p>Cross-platform workspace utilities: a configurable quick-launch menu for Windows (550 KB) and a desktop icon shuffler for macOS (1.2 MB).</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/manglemesh/manglemesh.github.io/releases/download/v1.0/MyMenu.zip">&#11015; Download MyMenu.zip (Win)</a>
+      <a class="btn" href="https://github.com/manglemesh/manglemesh.github.io/releases/download/v1.0/ShuffleDesktop.zip">&#11015; Download ShuffleDesktop.zip (Mac)</a>
+    </div>
+  </div>
+
+  <!-- SECTION 2: LIVE WEB DEMOS -->
+  <div class="section-title">Interactive Web &amp; Manufacturing Tools</div>
+
+  <div class="app-card">
+    <div class="card-header">
+      <h2>CNCCodeGen1</h2>
+      <span class="badge">HTML / JS</span>
+    </div>
+    <p>Browser-based G-code generator for automating repetitive CNC toolpaths, feed rates, and machining parameters.</p>
+    <div class="links">
+      <a class="btn" href="demos/CNCCodeGen1.htm">Launch Live Tool &rarr;</a>
+    </div>
+  </div>
+
+  <div class="app-card">
+    <div class="card-header">
+      <h2>Facial Expression Survey</h2>
+      <span class="badge">HTML / Interactive</span>
+    </div>
+    <p>Multi-page interactive web survey interface with custom image stimuli and completion workflow.</p>
+    <div class="links">
+      <a class="btn" href="demos/FacialExpressionSurvey/">Launch Survey &rarr;</a>
+    </div>
+  </div>
+
+  <div class="app-card">
+    <div class="card-header">
+      <h2>ClientBoard &amp; WFJobStatus</h2>
+      <span class="badge">HTML / Operations</span>
+    </div>
+    <p>Production dashboards built for client monitoring and manufacturing floor tracking.</p>
+    <div class="links">
+      <a class="btn" href="demos/ClientBoard.htm">ClientBoard</a>
+      <a class="btn" href="demos/WFJobStatus.html">WFJobStatus</a>
+    </div>
+  </div>
+
+  <!-- SECTION 3: SCRIPTS & AUTOMATION -->
+  <div class="section-title">Prepress &amp; System Automation (Source Code)</div>
+
+  <div class="app-card">
+    <div class="card-header">
+      <h2>Adobe ExtendScript Suite (.jsx)</h2>
+      <span class="badge">Illustrator / InDesign</span>
+    </div>
+    <p>Production automation scripts that automate die-line generation, imposition layouts, and stencil prep.</p>
+    <div class="links">
+      <a class="btn" href="source/BleedDie.jsx">BleedDie.jsx</a>
+      <a class="btn" href="source/Step%26Repeat.jsx">Step&amp;Repeat.jsx</a>
+      <a class="btn" href="source/StyreneStencil.jsx">StyreneStencil.jsx</a>
+    </div>
+  </div>
+
+  <div class="app-card">
+    <div class="card-header">
+      <h2>PowerShell, Batch &amp; Perl Scripts</h2>
+      <span class="badge">.ps1 / .bat / .pl</span>
+    </div>
+    <p>Administrative automation utilities for scheduled desktop reminders, secure credential input, batch launchers, and Perl library helpers.</p>
+    <div class="links">
+      <a class="btn" href="source/SecureInput.ps1">SecureInput.ps1</a>
+      <a class="btn" href="source/LaunchSecureInput.bat">LaunchSecureInput.bat</a>
+      <a class="btn" href="source/Reminders.ps1">Reminders.ps1</a>
+      <a class="btn" href="source/ShowReminder.ps1">ShowReminder.ps1</a>
+      <a class="btn" href="source/Infinity.ps1">Infinity.ps1</a>
+      <a class="btn" href="source/LaunchInfinity.bat">LaunchInfinity.bat</a>
+      <a class="btn" href="source/rabolib.pl">rabolib.pl</a>
+    </div>
+  </div>
+
+  <!-- SECTION 4: ACADEMIC & DATA SAMPLES -->
+  <div class="section-title">Academic &amp; Data Samples</div>
+
+  <div class="app-card">
+    <div class="card-header">
+      <h2>Java &amp; Macro-Enabled Excel Samples</h2>
+      <span class="badge">.java / .xlsm</span>
+    </div>
+    <p>Object-oriented Java lab exercises (including obfuscated code sample) and an automated macro-enabled scheduling workbook.</p>
+    <div class="links">
+      <a class="btn" href="source/Lab3.java">Lab3.java</a>
+      <a class="btn" href="source/Lab11Obfuscated.java">Lab11Obfuscated.java</a>
+      <a class="btn" href="source/CSU-Schedule2027.xlsm">CSU-Schedule2027.xlsm</a>
+    </div>
+  </div>
 
   <footer>
     &copy; 2026 Robert George Hamilton. All rights reserved.
