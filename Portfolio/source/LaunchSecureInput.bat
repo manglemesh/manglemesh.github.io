@@ -1,0 +1,1 @@
+powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\robert.hamilton\OneDrive - Coleman Professional Services\Templates\PS\SecureInput.ps1"
