@@ -1,0 +1,643 @@
+<html id="EntireDoc" lang="en-US">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta charset="UTF-8">
+	<title>CSU Client Board</title>
+	<style>
+		table {
+			font-family: helvetica, arial, sans-serif;
+			border-collapse: collapse;
+		}
+		table#OutterBorder {
+				border: 2px solid #99CCC0;
+			td {
+				padding: 5px;
+			}
+		}
+		table#Header td, th {
+			text-align: center;
+			vertical-align: middle;
+			background-color: #D6FFFA;
+			padding: 7px;
+		}
+		table#Header td#DisplayCountLabel {
+			text-align: right;
+			vertical-align: middle;
+			font-size: 80%;
+			white-space: nowrap;
+			padding: 0px;
+		}
+		table#Header td#DisplayCount {
+			text-align: left;
+			vertical-align: middle;
+			font-size: 80%;
+			white-space: nowrap;
+			padding: 2px;
+		}
+		th {
+			width: 100%;
+			text-align: center;
+			vertical-align: middle;
+			white-space: nowrap;
+			padding: 0px;
+		}
+		table#Clients td {
+			/*border: 2px solid #AAAAAA; /*Visualization Border For Development Only*/
+			vertical-align: top;
+			padding: 5px;
+		}
+		table#Contents td {
+			height: 15px;
+			padding: 4px;
+			text-align: left;
+			font-size: 12px;
+		}
+		table#General {
+			width: 100%;
+			td {
+				vertical-align: middle;
+				height: 15px;
+				padding: 4px;
+				text-align: left;
+				font-size: 12px;
+			}
+			textarea {
+				background-color: #FFF8FF;
+				border: 2px solid #FFBBEE;
+				border-radius: 4px;
+				padding: 1px;
+				font-family: helvetica, arial, sans-serif;
+				width: 520px;
+				height: 144px;
+				font-size: 90%;
+				text-align: left;
+				color: black;
+			}
+		}
+		input[type="text"] {
+			background-color: #F8FAFF;
+			border: 2px solid #BBD0EE;
+			border-radius: 4px;
+			padding: 1px;
+			font-family: helvetica, arial, sans-serif;
+			height: 24px;
+			width: 187px;
+			font-size: 90%;
+			text-align: left;
+			color: black;
+		}
+		textarea {
+			background-color: #F8FAFF;
+			border: 2px solid #BBD0EE;
+			border-radius: 4px;
+			padding: 1px;
+			font-family: helvetica, arial, sans-serif;
+			width: 240px;
+			height: 72px;
+			font-size: 90%;
+			text-align: left;
+			color: black;
+		}
+		input[type="date"] {
+			background-color: #F8FAFF;
+			border: 2px solid #BBD0EE;
+			height: 24px;
+			width: 187px;
+			border-radius: 4px;
+			padding: 1px;
+			font-family: helvetica, arial, sans-serif;
+			color: #333;
+		}
+	</style>
+</head>
+<body>
+<div id="Refresh">
+</div>
+<table id="OutterBorder">
+	<tr>
+		<td> 
+		<table id="AllDetails">
+			<tr>
+				<td> 
+				<table id="Header">
+						<tr>
+							<td id="NewReload"><button id="Reload" onclick="location.reload(true)">Reload</button></td>
+							<td id="DisplayCountPrespace" style="padding: 10px;"> </td>
+							<td id="DisplayCountLabel">Total Records:</td>
+							<td id="DisplayCount">1</td>
+							<th id="HeaderTitle">CSU Client Board</th>
+							<td id="EditButtonCell"><button id="Edit" style="display: block;" onclick="editLogin()">Edit</button></td>
+							<td id="SaveButtonCell"><button id="Save" style="display: none;" onclick="saveJob()">Done</button></td>
+							<td id="EEButtonCell"><button id="Rainbow" onclick="toggleEE();">!</button></td>
+						</tr>
+					</table>
+				<table id="General">
+						<tr>
+								<td colspan="3"> </td>
+						</tr>
+						<tr>
+							<td id="DaviesMedsCell">Davies/Medications:<br><textarea id="DaviesMeds" onchange="editMade();;;" placeholder="Enter details here." maxlength="600"></textarea></td>
+							<td id="StaffingIssuesCell">Staffing Issues:<br><textarea id="StaffingIssues" onchange="editMade();;;" placeholder="Enter details here." maxlength="600"></textarea></td>
+							<td id="StepdownsCell">Stepdowns:<br><textarea id="Stepdowns" onchange="editMade();;;" placeholder="Enter details here." maxlength="600"></textarea></td>
+						</tr>
+						<tr>
+								<td colspan="3"> </td>
+						</tr>
+						<tr>
+								<td colspan="3" style="background-color: #D6FFFA"> </td>
+						</tr>
+					</table>
+				<table id="Clients">
+					<tr id="AppendHere"></tr>
+					<tr id="1" style="display: block;"> <!-- Begin -->
+						<td> 
+						<table id="Contents">
+							<tr>
+								<td id="ClientID">Client ID:<br><input id="ClientIDTJID1E" onchange="editMade();;;" placeholder="Client ID" type="text" maxlength="100"></td>
+								<td id="LegalName">Legal Name:<br><input id="LegalNameTJID1E" onchange="editMade();;;" placeholder="Legal Name"  type="text" maxlength="100"></td>
+								<td id="PsychMedManagement" rowspan="2">Psych/Med Management F/U:<br><textarea id="PsychMedManagementTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500"></textarea></td>
+								<td id="DischargePlan" rowspan="2" colspan="2">Discharge Plan:<br><textarea id="DischargePlanTJID1E" onchange="editMade();;;" placeholder="Enter where, when, how/who, to do/progress." maxlength="500" style="width: 490px;"></textarea></td>
+								<td id="ConcernsInst" rowspan="2">Concerns/Instructions:<br><textarea id="ConcernsInstTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500"></textarea></td>
+								<td id="TopTJID1E" style="visibility: hidden; text-align: center; vertical-align: middle; white-space: nowrap;"><button onclick="topJob(1);;;">Move To Top</button>&nbsp;&nbsp;&nbsp;1</td>
+							</tr>
+							<tr>
+								<td id="Bed">Bed #:<br><input id="BedTJID1E" onchange="editMade();;;" placeholder="Bed #"  type="text" maxlength="100"></td>
+								<td id="PrefName">Preferred Name:<br><input id="PrefNameTJID1E" onchange="editMade();;;" placeholder="Preferred Name"  type="text" maxlength="100"></td>
+								<td id="DeleteTJID1E" style="visibility: hidden; text-align: center; vertical-align: middle; white-space: nowrap;"><button onclick="deleteJob(1);;;">Delete Client Record</button></td>
+							</tr>
+							<tr>
+								<td id="Gender">Gender:<br><input id="GenderTJID1E" onchange="editMade();;;" placeholder="Gender"  type="text" maxlength="100"></td>
+								<td>Admission:<br><input type="date" id="AdmitDateTJID1E" value="" onchange="editMade();;;"></td>
+								<td id="ConcernsFU" rowspan="2">Concerns F/U:<br><textarea id="ConcernsFUTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500"></textarea></td>
+								<td id="PsychosocialNeeds" rowspan="2" colspan="2">Psychosocial Needs:<br><textarea id="PsySocTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500" style="width: 490px;"></textarea></td>
+								<td id="IndCnsMis" rowspan="2">Individual Counsel Misc.:<br><textarea id="IndCnsMisTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500"></textarea></td>
+								<td id="Allergies" rowspan="2">Allergies:<br><textarea id="AllergiesTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500" style="width: 187px;"></textarea></td>
+							</tr>
+							<tr>
+								<td id="Pronouns">Pronouns:<br><input id="PronounsTJID1E" onchange="editMade();;;" placeholder="Pronouns"  type="text" maxlength="100"></td>
+								<td>Discharge:<br><input type="date" id="DischargeDateTJID1E" value="" onchange="editMade();;;"></td>
+							</tr>
+							<tr>
+								<td id="MiscInfo" rowspan="1" colspan="2">Miscellanious:<br><textarea id="MiscInfoTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500" style="width: 387px;"></textarea></td>
+								<td id="IspTp" rowspan="1">ISP/TP:<br><textarea id="IspTpTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500"></textarea></td>
+								<td id="SP" rowspan="1">SP:<br><textarea id="SPTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500"></textarea></td>
+								<td id="DA" rowspan="1">DA:<br><textarea id="DATJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500"></textarea></td>
+								<td id="OtherAppts" rowspan="1">Other Appointments:<br><textarea id="OtherApptsTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500"></textarea></td>
+								<td id="Diet" rowspan="1">Dietary Restrictions:<br><textarea id="DietTJID1E" onchange="editMade();;;" placeholder="Enter details here." maxlength="500" style="width: 187px;"></textarea></td>
+							</tr>
+							<tr>
+								<td colspan="7" id="IndexTJID1E">&nbsp;</td>
+							</tr>
+							<tr>
+								<td colspan="7" style="background-color: #D6FFFA">&nbsp;</td>
+							</tr>
+						</table>
+						</td>
+					</tr> <!-- End -->
+				</table>
+				</td>
+			</tr>
+		</table>
+		</td>
+	</tr>
+</table>
+<script>
+	var allDetails = document.getElementById("AllDetails").innerHTML;
+	var jobCount = (allDetails.match(/IndexTJID/g).length);
+	var displayCount = jobCount;
+	var authEdit = false;
+	var excludeStatus = false;
+	var aStatus = false;
+	var excludeStation = false;
+	var aStation = false;
+	var excludePriority = false;
+	var aPriority = false;
+	var ee = false;
+	var outsideEdit = false;
+	cleanUp();
+	countDisplayed();
+	if (document.getElementById("Rainbow").innerHTML == "X") {startEE();}
+	function countDisplayed() {
+		displayCount = jobCount;
+		for (curJob = 1; curJob <= jobCount; curJob++) {
+			if (document.getElementById(curJob).style.display == "none") {displayCount--;}
+		}
+		document.getElementById("DisplayCount").innerHTML = displayCount;
+		if (displayCount != jobCount) {
+			document.getElementById("DisplayCount").style.backgroundColor = "#FFDDF0";
+		} else {
+			document.getElementById("DisplayCount").style.backgroundColor = "#D6FFFA";
+		}
+	}
+	function startEE() {
+		ee = false;
+		document.getElementById("Rainbow").innerHTML = "!"
+		toggleEE();
+		toggleEE();
+	}
+	function toggleEE() {
+		if (ee) {
+			ee = false;
+			document.getElementById("Rainbow").innerHTML = "!"
+			if (authEdit) {
+				document.getElementById("AllDetails").style.backgroundColor = "#FF77AA";
+			} else if (outsideEdit) {
+				document.getElementById("AllDetails").style.backgroundColor = "#BB77FF";
+			} else {
+				document.getElementById("AllDetails").style.backgroundColor = "#FFFFFF";
+			}
+		} else {
+			ee = true;
+			document.getElementById("Rainbow").innerHTML = "X"
+		}
+		easterEgg();
+	}
+	function easterEgg() {
+		if (ee) {
+			//for (i = 1; i < 3; i++) {
+				setInterval(function(){rainbow();}, 50);
+			//}
+		}
+	}
+	function getRndInteger(min, max) {
+		return Math.floor(Math.random() * (max - min + 1) ) + min;
+	}
+	var r = 100; //getRndInteger(5, 250);
+	var g = 100; //getRndInteger(5, 250);
+	var b = 100; //getRndInteger(5, 250);
+	var bb = 90;
+	var gg = 0;
+	var i = 0;
+	var j = 0;
+	var k = 0;
+	var reds = [200,200,200,200,200,200,100,100,100,100,100,100,0,0,0,0,0,0];
+	var greens = [0,100,200,0,100,200,0,100,200,0,100,200,0,100,200,0,100,200];
+	var blues = [0,0,0,100,100,100,0,100,100,200,200,200,200,200,200,200,200,200];
+	function rainbow() {
+		if (ee) {
+			if (authEdit) {
+				document.getElementById("AllDetails").style.backgroundColor = "#FF77AA";
+			} else if (outsideEdit) {
+				document.getElementById("AllDetails").style.backgroundColor = "#BB77FF";
+			} else {
+				document.getElementById("AllDetails").style.backgroundColor = "#FFFFFF";
+			}
+			document.getElementById("Rainbow").innerHTML = "!"
+		} else {
+			document.getElementById("Rainbow").innerHTML = "X"
+			document.getElementById("AllDetails").style.backgroundColor = 'rgb(' + reds[i] + ',' + greens[i] + ',' + blues[i] + ')';
+			i++;
+			if (i>18) {i=0;}
+		}
+	}
+	function saveJob() {
+		encodeJobs();
+		document.getElementById("Save").style.display = "none";
+		for (curJob = 1; curJob <= jobCount; curJob++) {
+			document.getElementById("DeleteTJID" + curJob + "E").style.visibility = "hidden";
+			document.getElementById("TopTJID" + curJob + "E").style.visibility = "hidden";
+		}
+		document.getElementById("Edit").style.display = "block";
+		document.getElementById("NewReload").innerHTML = "<button id='Reload' onclick='location.reload(true)'>Reload</button>";
+		curDoc = ("<!DOCTYPE html>" + document.getElementById("EntireDoc").outerHTML);
+		document.getElementById("AllDetails").style.backgroundColor = "#FFFFFF";
+		authEdit = false;
+		//cleanUp(); //Danger Will Robinson!
+		alert("Be sure to save your changes back to the server!");
+	        // 1. Clone the document
+	        const clone = document.documentElement.cloneNode(true);
+	        // 2. Sync Text Inputs and Date Pickers (value attribute)
+	        const originalInputs = document.querySelectorAll('input[type="text"], input[type="date"]');
+	        const clonedInputs = clone.querySelectorAll('input[type="text"], input[type="date"]');
+	        originalInputs.forEach((input, i) => {
+	            clonedInputs[i].setAttribute('value', input.value);
+	        });
+	        // 3. Sync Checkboxes and Radio Buttons (checked attribute)
+	        const originalChecks = document.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+	        const clonedChecks = clone.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+	        originalChecks.forEach((input, i) => {
+	            if (input.checked) {
+	                clonedChecks[i].setAttribute('checked', 'checked');
+	            } else {
+	                clonedChecks[i].removeAttribute('checked');
+	            }
+	        });
+	        // 4. Sync Multiline Textboxes (innerHTML)
+	        const originalTextareas = document.querySelectorAll('textarea');
+	        const clonedTextareas = clone.querySelectorAll('textarea');
+	        originalTextareas.forEach((textarea, i) => {
+	            clonedTextareas[i].innerHTML = textarea.value;
+	        });
+	        // 5. Sync Dropdown Menus (selected attribute)
+	        const originalSelects = document.querySelectorAll('select');
+	        const clonedSelects = clone.querySelectorAll('select');
+	        originalSelects.forEach((select, i) => {
+	            const originalOptions = select.querySelectorAll('option');
+	            const clonedOptions = clonedSelects[i].querySelectorAll('option');
+	            originalOptions.forEach((opt, j) => {
+	                if (opt.selected) {
+	                    clonedOptions[j].setAttribute('selected', 'selected');
+	                } else {
+	                    clonedOptions[j].removeAttribute('selected');
+	                }
+	            });
+	        });
+	        // 6. Trigger the download
+	        const blob = new Blob([clone.outerHTML], { type: 'text/html' });
+	        const link = document.createElement('a');
+	        link.href = URL.createObjectURL(blob);
+	        link.download = 'ClientBoard.htm';
+	        document.body.appendChild(link);
+	        link.click();
+	        document.body.removeChild(link);
+	        URL.revokeObjectURL(link.href);
+	}
+	function cleanUp() { //this screws everything up.
+		jobsSection = document.getElementById("AllDetails").innerHTML;
+		jobsSection = jobsSection.replace(/\t\t\n/g,"");
+		jobsSection = jobsSection.replace(/\t\n/g,"");
+		document.getElementById("AllDetails").innerHTML = jobsSection;
+		//countDisplayed();
+		//encodeJobs();
+	}
+	function editLogin() {
+		var login = prompt("Please enter the password:", "");
+		if (login == "csucb") {
+			editJob();
+		}
+	}
+	function editJob() {
+		outsideEdit = false;
+		authEdit = true;
+		document.getElementById("Refresh").innerHTML = "";
+		document.getElementById("Edit").style.display = "none";
+		document.getElementById("Save").style.display = "block";
+		document.getElementById("NewReload").innerHTML = "<button id='New'' onclick='newJob()'>New</button>";
+		for (curJob = 1; curJob <= jobCount; curJob++) {
+			document.getElementById("DeleteTJID" + curJob + "E").style.visibility = "visible";
+			document.getElementById("TopTJID" + curJob + "E").style.visibility = "visible";
+		}
+		document.getElementById("AllDetails").style.backgroundColor = "#FF77AA";
+	}
+	function deleteJob(delJob) {
+		if (jobCount>0) {
+			/*if (confirm("Delete?")) {*/
+				document.getElementById(delJob).outerHTML = "";
+				jobCount--;
+				if (jobCount>0) {
+					for (curJob = delJob; curJob <= jobCount; curJob++) {
+						var badIndex = (curJob + 1);
+						/*These vars need to pull from badIndex not curJob like in the other functions*/
+						var thisJob = document.getElementById(badIndex).outerHTML;
+						var theClientID = document.getElementById("ClientIDTJID" + badIndex + "E").value;
+						var theLegalName = document.getElementById("LegalNameTJID" + badIndex + "E").value;
+						var thePsychMedManagement = document.getElementById("PsychMedManagementTJID" + badIndex + "E").value;
+						var theDischargePlan = document.getElementById("DischargePlanTJID" + badIndex + "E").value;
+						var theConcernsInst = document.getElementById("ConcernsInstTJID" + badIndex + "E").value;
+						var theTop = document.getElementById("TopTJID" + badIndex + "E").value;
+						var theBed = document.getElementById("BedTJID" + badIndex + "E").value;
+						var thePrefName = document.getElementById("PrefNameTJID" + badIndex + "E").value;
+						var theDelete = document.getElementById("DeleteTJID" + badIndex + "E").value;
+						var theGender = document.getElementById("GenderTJID" + badIndex + "E").value;
+						var theAdmitDate = document.getElementById("AdmitDateTJID" + badIndex + "E").value;
+						var theConcernsFU = document.getElementById("ConcernsFUTJID" + badIndex + "E").value;
+						var thePsySoc = document.getElementById("PsySocTJID" + badIndex + "E").value;
+						var theIndCnsMis = document.getElementById("IndCnsMisTJID" + badIndex + "E").value;
+						var theAllergies = document.getElementById("AllergiesTJID" + badIndex + "E").value;
+						var thePronouns = document.getElementById("PronounsTJID" + badIndex + "E").value;
+						var theDischargeDate = document.getElementById("DischargeDateTJID" + badIndex + "E").value;
+						var theMiscInfo = document.getElementById("MiscInfoTJID" + badIndex + "E").value;
+						var theIspTp = document.getElementById("IspTpTJID" + badIndex + "E").value;
+						var theSP = document.getElementById("SPTJID" + badIndex + "E").value;
+						var theDA = document.getElementById("DATJID" + badIndex + "E").value;
+						var theOtherAppts = document.getElementById("OtherApptsTJID" + badIndex + "E").value;
+						var theDiet = document.getElementById("DietTJID" + badIndex + "E").value;
+						var theIndex = document.getElementById("IndexTJID" + badIndex + "E").value;
+						var reIndex = thisJob;
+						reIndex = reIndex.replace(("tr id=\"" + badIndex + "\""), ("tr id=\"" + curJob + "\""));
+						reIndex = reIndex.replace(("&nbsp;&nbsp;&nbsp;" + badIndex), ("&nbsp;&nbsp;&nbsp;" + curJob));
+						var regex = new RegExp("TJID" + badIndex + "E", "g")
+						reIndex = reIndex.replace(regex, ("TJID" + curJob + "E"));
+						regex = new RegExp("\\(" + badIndex + "\\);;;", "g")
+						reIndex = reIndex.replace(regex, ("(" + curJob + ");;;"));
+						/*alert(theClientID);*/
+						document.getElementById(badIndex).outerHTML = reIndex;
+						document.getElementById("ClientIDTJID" + curJob + "E").value = theClientID;
+						document.getElementById("LegalNameTJID" + curJob + "E").value = theLegalName;
+						document.getElementById("PsychMedManagementTJID" + curJob + "E").value = thePsychMedManagement;
+						document.getElementById("DischargePlanTJID" + curJob + "E").value = theDischargePlan;
+						document.getElementById("ConcernsInstTJID" + curJob + "E").value = theConcernsInst;
+						document.getElementById("TopTJID" + curJob + "E").value = theTop;
+						document.getElementById("BedTJID" + curJob + "E").value = theBed;
+						document.getElementById("PrefNameTJID" + curJob + "E").value = thePrefName;
+						document.getElementById("DeleteTJID" + curJob + "E").value = theDelete;
+						document.getElementById("GenderTJID" + curJob + "E").value = theGender;
+						document.getElementById("AdmitDateTJID" + curJob + "E").value = theAdmitDate;
+						document.getElementById("ConcernsFUTJID" + curJob + "E").value = theConcernsFU;
+						document.getElementById("PsySocTJID" + curJob + "E").value = thePsySoc;
+						document.getElementById("IndCnsMisTJID" + curJob + "E").value = theIndCnsMis;
+						document.getElementById("AllergiesTJID" + curJob + "E").value = theAllergies;
+						document.getElementById("PronounsTJID" + curJob + "E").value = thePronouns;
+						document.getElementById("DischargeDateTJID" + curJob + "E").value = theDischargeDate;
+						document.getElementById("MiscInfoTJID" + curJob + "E").value = theMiscInfo;
+						document.getElementById("IspTpTJID" + curJob + "E").value = theIspTp;
+						document.getElementById("SPTJID" + curJob + "E").value = theSP;
+						document.getElementById("DATJID" + curJob + "E").value = theDA;
+						document.getElementById("OtherApptsTJID" + curJob + "E").value = theOtherAppts;
+						document.getElementById("DietTJID" + curJob + "E").value = theDiet;
+						document.getElementById("IndexTJID" + curJob + "E").value = theIndex;
+						document.getElementById(curJob).title = (theLegalName + " (" + theClientID + ")");
+					}
+				} else {
+					newJob();
+				}
+			/*	console.log("Item deleted.");
+			} else {
+				console.log("Deletion cancelled.");
+			}*/
+			countDisplayed();
+			encodeJobs();
+		}
+	}
+	function editMade() {
+		if (!(authEdit)) {
+			document.getElementById("AllDetails").style.backgroundColor = "#BB77FF";
+			outsideEdit = true;
+		} else {
+			encodeJobs();
+		}
+	}
+	function encodeJobs() {
+		for (curJob = 1; curJob <= jobCount; curJob++) {
+			var theClientID = document.getElementById("ClientIDTJID" + curJob + "E").value;
+			var theLegalName = document.getElementById("LegalNameTJID" + curJob + "E").value;
+			var thePsychMedManagement = document.getElementById("PsychMedManagementTJID" + curJob + "E").value;
+			var theDischargePlan = document.getElementById("DischargePlanTJID" + curJob + "E").value;
+			var theConcernsInst = document.getElementById("ConcernsInstTJID" + curJob + "E").value;
+			var theTop = document.getElementById("TopTJID" + curJob + "E").value;
+			var theBed = document.getElementById("BedTJID" + curJob + "E").value;
+			var thePrefName = document.getElementById("PrefNameTJID" + curJob + "E").value;
+			var theDelete = document.getElementById("DeleteTJID" + curJob + "E").value;
+			var theGender = document.getElementById("GenderTJID" + curJob + "E").value;
+			var theAdmitDate = document.getElementById("AdmitDateTJID" + curJob + "E").value;
+			var theConcernsFU = document.getElementById("ConcernsFUTJID" + curJob + "E").value;
+			var thePsySoc = document.getElementById("PsySocTJID" + curJob + "E").value;
+			var theIndCnsMis = document.getElementById("IndCnsMisTJID" + curJob + "E").value;
+			var theAllergies = document.getElementById("AllergiesTJID" + curJob + "E").value;
+			var thePronouns = document.getElementById("PronounsTJID" + curJob + "E").value;
+			var theDischargeDate = document.getElementById("DischargeDateTJID" + curJob + "E").value;
+			var theMiscInfo = document.getElementById("MiscInfoTJID" + curJob + "E").value;
+			var theIspTp = document.getElementById("IspTpTJID" + curJob + "E").value;
+			var theSP = document.getElementById("SPTJID" + curJob + "E").value;
+			var theDA = document.getElementById("DATJID" + curJob + "E").value;
+			var theOtherAppts = document.getElementById("OtherApptsTJID" + curJob + "E").value;
+			var theDiet = document.getElementById("DietTJID" + curJob + "E").value;
+			var theIndex = document.getElementById("IndexTJID" + curJob + "E").value;
+			document.getElementById("ClientIDTJID" + curJob + "E").value = theClientID;
+			document.getElementById("LegalNameTJID" + curJob + "E").value = theLegalName;
+			document.getElementById("PsychMedManagementTJID" + curJob + "E").value = thePsychMedManagement;
+			document.getElementById("DischargePlanTJID" + curJob + "E").value = theDischargePlan;
+			document.getElementById("ConcernsInstTJID" + curJob + "E").value = theConcernsInst;
+			document.getElementById("TopTJID" + curJob + "E").value = theTop;
+			document.getElementById("BedTJID" + curJob + "E").value = theBed;
+			document.getElementById("PrefNameTJID" + curJob + "E").value = thePrefName;
+			document.getElementById("DeleteTJID" + curJob + "E").value = theDelete;
+			document.getElementById("GenderTJID" + curJob + "E").value = theGender;
+			document.getElementById("AdmitDateTJID" + curJob + "E").value = theAdmitDate;
+			document.getElementById("ConcernsFUTJID" + curJob + "E").value = theConcernsFU;
+			document.getElementById("PsySocTJID" + curJob + "E").value = thePsySoc;
+			document.getElementById("IndCnsMisTJID" + curJob + "E").value = theIndCnsMis;
+			document.getElementById("AllergiesTJID" + curJob + "E").value = theAllergies;
+			document.getElementById("PronounsTJID" + curJob + "E").value = thePronouns;
+			document.getElementById("DischargeDateTJID" + curJob + "E").value = theDischargeDate;
+			document.getElementById("MiscInfoTJID" + curJob + "E").value = theMiscInfo;
+			document.getElementById("IspTpTJID" + curJob + "E").value = theIspTp;
+			document.getElementById("SPTJID" + curJob + "E").value = theSP;
+			document.getElementById("DATJID" + curJob + "E").value = theDA;
+			document.getElementById("OtherApptsTJID" + curJob + "E").value = theOtherAppts;
+			document.getElementById("DietTJID" + curJob + "E").value = theDiet;
+			document.getElementById("IndexTJID" + curJob + "E").value = theIndex;
+			document.getElementById(curJob).title = (theLegalName + " (" + theClientID + ")");
+		}
+	}
+	function topJob(curJob) {
+		if ((jobCount>1) && (curJob<jobCount)) {
+			var theClientID = document.getElementById("ClientIDTJID" + curJob + "E").value;
+			var theLegalName = document.getElementById("LegalNameTJID" + curJob + "E").value;
+			var thePsychMedManagement = document.getElementById("PsychMedManagementTJID" + curJob + "E").value;
+			var theDischargePlan = document.getElementById("DischargePlanTJID" + curJob + "E").value;
+			var theConcernsInst = document.getElementById("ConcernsInstTJID" + curJob + "E").value;
+			var theTop = document.getElementById("TopTJID" + curJob + "E").value;
+			var theBed = document.getElementById("BedTJID" + curJob + "E").value;
+			var thePrefName = document.getElementById("PrefNameTJID" + curJob + "E").value;
+			var theDelete = document.getElementById("DeleteTJID" + curJob + "E").value;
+			var theGender = document.getElementById("GenderTJID" + curJob + "E").value;
+			var theAdmitDate = document.getElementById("AdmitDateTJID" + curJob + "E").value;
+			var theConcernsFU = document.getElementById("ConcernsFUTJID" + curJob + "E").value;
+			var thePsySoc = document.getElementById("PsySocTJID" + curJob + "E").value;
+			var theIndCnsMis = document.getElementById("IndCnsMisTJID" + curJob + "E").value;
+			var theAllergies = document.getElementById("AllergiesTJID" + curJob + "E").value;
+			var thePronouns = document.getElementById("PronounsTJID" + curJob + "E").value;
+			var theDischargeDate = document.getElementById("DischargeDateTJID" + curJob + "E").value;
+			var theMiscInfo = document.getElementById("MiscInfoTJID" + curJob + "E").value;
+			var theIspTp = document.getElementById("IspTpTJID" + curJob + "E").value;
+			var theSP = document.getElementById("SPTJID" + curJob + "E").value;
+			var theDA = document.getElementById("DATJID" + curJob + "E").value;
+			var theOtherAppts = document.getElementById("OtherApptsTJID" + curJob + "E").value;
+			var theDiet = document.getElementById("DietTJID" + curJob + "E").value;
+			var theIndex = document.getElementById("IndexTJID" + curJob + "E").value;
+			thisJob = document.getElementById(curJob).outerHTML;
+			deleteJob(curJob);
+			jobCount++;
+			var reIndex = thisJob;
+			reIndex = reIndex.replace(("tr id=\"" + curJob + "\""), ("tr id=\"" + jobCount + "\""));
+			reIndex = reIndex.replace(("Index:" + curJob), ("Index:" + jobCount));
+			var regex = new RegExp("TJID" + curJob + "E", "g")
+			reIndex = reIndex.replace(regex, ("TJID" + jobCount + "E"));
+			regex = new RegExp("\\(" + curJob + "\\);;;", "g")
+			reIndex = reIndex.replace(regex, ("(" + jobCount + ");;;"));
+			jobCount--;
+			newJob();
+			/*These IDs need to pull from jobCount not curJob like in the other functions*/
+			document.getElementById("ClientIDTJID" + jobCount + "E").value = theClientID;
+			document.getElementById("LegalNameTJID" + jobCount + "E").value = theLegalName;
+			document.getElementById("PsychMedManagementTJID" + jobCount + "E").value = thePsychMedManagement;
+			document.getElementById("DischargePlanTJID" + jobCount + "E").value = theDischargePlan;
+			document.getElementById("ConcernsInstTJID" + jobCount + "E").value = theConcernsInst;
+			document.getElementById("TopTJID" + jobCount + "E").value = theTop;
+			document.getElementById("BedTJID" + jobCount + "E").value = theBed;
+			document.getElementById("PrefNameTJID" + jobCount + "E").value = thePrefName;
+			document.getElementById("DeleteTJID" + jobCount + "E").value = theDelete;
+			document.getElementById("GenderTJID" + jobCount + "E").value = theGender;
+			document.getElementById("AdmitDateTJID" + jobCount + "E").value = theAdmitDate;
+			document.getElementById("ConcernsFUTJID" + jobCount + "E").value = theConcernsFU;
+			document.getElementById("PsySocTJID" + jobCount + "E").value = thePsySoc;
+			document.getElementById("IndCnsMisTJID" + jobCount + "E").value = theIndCnsMis;
+			document.getElementById("AllergiesTJID" + jobCount + "E").value = theAllergies;
+			document.getElementById("PronounsTJID" + jobCount + "E").value = thePronouns;
+			document.getElementById("DischargeDateTJID" + jobCount + "E").value = theDischargeDate;
+			document.getElementById("MiscInfoTJID" + jobCount + "E").value = theMiscInfo;
+			document.getElementById("IspTpTJID" + jobCount + "E").value = theIspTp;
+			document.getElementById("SPTJID" + jobCount + "E").value = theSP;
+			document.getElementById("DATJID" + jobCount + "E").value = theDA;
+			document.getElementById("OtherApptsTJID" + jobCount + "E").value = theOtherAppts;
+			document.getElementById("DietTJID" + jobCount + "E").value = theDiet;
+			document.getElementById("IndexTJID" + jobCount + "E").value = theIndex;
+		}
+		countDisplayed();
+		encodeJobs();
+	}
+	function newJob() {
+		jobCount++;
+		document.getElementById("AppendHere").outerHTML = "				<tr id='AppendHere'></tr>\r\
+					<tr id=" + jobCount + " style='display: block;'> <!-- Begin -->\r\
+						<td> \r\
+						<table id='Contents'>\r\
+							<tr>\r\
+								<td id='ClientID'>Client ID:<br><input id='ClientIDTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Client ID' type='text' maxlength='100'></td>\r\
+								<td id='LegalName'>Legal Name:<br><input id='LegalNameTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Legal Name'  type='text' maxlength='100'></td>\r\
+								<td id='PsychMedManagement' rowspan='2'>Psych/Med Management F/U:<br><textarea id='PsychMedManagementTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500'></textarea></td>\r\
+								<td id='DischargePlan' rowspan='2' colspan='2'>Discharge Plan:<br><textarea id='DischargePlanTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter where, when, how/who, to do/progress.' maxlength='500' style='width: 490px;'></textarea></td>\r\
+								<td id='ConcernsInst' rowspan='2'>Concerns/Instructions:<br><textarea id='ConcernsInstTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500'></textarea></td>\r\
+								<td id='TopTJID" + jobCount + "E' style='visibility: hidden; text-align: center; vertical-align: middle; white-space: nowrap;'><button onclick='topJob(" + jobCount + ");;;'>Move To Top</button>&nbsp;&nbsp;&nbsp;" + jobCount + "</td>\r\
+							</tr>\r\
+							<tr>\r\
+								<td id='Bed'>Bed #:<br><input id='BedTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Bed #'  type='text' maxlength='100'></td>\r\
+								<td id='PrefName'>Preferred Name:<br><input id='PrefNameTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Preferred Name'  type='text' maxlength='100'></td>\r\
+								<td id='DeleteTJID" + jobCount + "E' style='visibility: hidden; text-align: center; vertical-align: middle; white-space: nowrap;'><button onclick='deleteJob(" + jobCount + ");;;'>Delete Client Record</button></td>\r\
+							</tr>\r\
+							<tr>\r\
+								<td id='Gender'>Gender:<br><input id='GenderTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Gender'  type='text' maxlength='100'></td>\r\
+								<td>Admission:<br><input type='date' id='AdmitDateTJID" + jobCount + "E' value='' onchange='editMade();;;'></td>\r\
+								<td id='ConcernsFU' rowspan='2'>Concerns F/U:<br><textarea id='ConcernsFUTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500'></textarea></td>\r\
+								<td id='PsychosocialNeeds' rowspan='2' colspan='2'>Psychosocial Needs:<br><textarea id='PsySocTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500' style='width: 490px;'></textarea></td>\r\
+								<td id='IndCnsMis' rowspan='2'>Individual Counsel Misc.:<br><textarea id='IndCnsMisTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500'></textarea></td>\r\
+								<td id='Allergies' rowspan='2'>Allergies:<br><textarea id='AllergiesTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500' style='width: 187px;'></textarea></td>\r\
+							</tr>\r\
+							<tr>\r\
+								<td id='Pronouns'>Pronouns:<br><input id='PronounsTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Pronouns'  type='text' maxlength='100'></td>\r\
+								<td>Discharge:<br><input type='date' id='DischargeDateTJID" + jobCount + "E' value='' onchange='editMade();;;'></td>\r\
+							</tr>\r\
+							<tr>\r\
+								<td id='MiscInfo' rowspan='1' colspan='2'>Miscellanious:<br><textarea id='MiscInfoTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500' style='width: 387px;'></textarea></td>\r\
+								<td id='IspTp' rowspan='1'>ISP/TP:<br><textarea id='IspTpTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500'></textarea></td>\r\
+								<td id='SP' rowspan='1'>SP:<br><textarea id='SPTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500'></textarea></td>\r\
+								<td id='DA' rowspan='1'>DA:<br><textarea id='DATJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500'></textarea></td>\r\
+								<td id='OtherAppts' rowspan='1'>Other Appointments:<br><textarea id='OtherApptsTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500'></textarea></td>\r\
+								<td id='Diet' rowspan='1'>Dietary Restrictions:<br><textarea id='DietTJID" + jobCount + "E' onchange='editMade();;;' placeholder='Enter details here.' maxlength='500' style='width: 187px;'></textarea></td>\r\
+							</tr>\r\
+							<tr>\r\
+								<td colspan='7' id='IndexTJID" + jobCount + "E'>&nbsp;</td>\r\
+							</tr>\r\
+							<tr>\r\
+								<td colspan='7' style='background-color: #D6FFFA'>&nbsp;</td>\r\
+							</tr>\r\
+						</table>\r\
+						</td>\r\
+					</tr> <!-- End -->";
+		countDisplayed();
+		editJob();
+	}
+</script>
+</body>
+</html>
